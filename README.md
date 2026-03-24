@@ -1,5 +1,9 @@
 # GNU Radio MCP Server
 
+[![PyPI version](https://img.shields.io/pypi/v/gnuradio-mcp-server.svg)](https://pypi.org/project/gnuradio-mcp-server/)
+[![Python Versions](https://img.shields.io/pypi/pyversions/gnuradio-mcp-server.svg)](https://pypi.org/project/gnuradio-mcp-server/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+
 An MCP (Model Context Protocol) server that bridges an LLM to a live GNU Radio SDR flowgraph. Control your software-defined radio — tune frequencies, adjust gain, capture IQ samples, analyse spectra, and sweep for signals — all through natural language via any MCP-compatible client.
 
 ## Architecture
