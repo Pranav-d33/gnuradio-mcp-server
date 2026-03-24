@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='utf-8'?>
+<?grc format='1' created='3.10.0'?>
+<flow_graph>
+  <timestamp>2025-03-15T00:00:00</timestamp>
+  <block>
+    <key>options</key>
+    <param><key>id</key><value>hackrf_mcp</value></param>
+    <param><key>title</key><value>HackRF MCP Flowgraph</value></param>
+    <param><key>author</key><value>gnuradio-mcp-server</value></param>
+    <param><key>description</key><value>HackRF ONE receiver with XMLRPC control and ZMQ PUB IQ output.</value></param>
+    <param><key>generate_options</key><value>qt_gui</value></param>
+    <param><key>run</key><value>True</value></param>
+  </block>
+  <!-- Variables -->
+  <block>
+    <key>variable</key>
+    <param><key>id</key><value>freq</value></param>
+    <param><key>value</key><value>433.92e6</value></param>
+    <param><key>comment</key><value>Center frequency (Hz) — 433 MHz ISM band</value></param>
+  </block>
+  <block>
+    <key>variable</key>
+    <param><key>id</key><value>samp_rate</value></param>
+    <param><key>value</key><value>2e6</value></param>
+    <param><key>comment</key><value>Sample rate (sps)</value></param>
+  </block>
+  <block>
+    <key>variable</key>
+    <param><key>id</key><value>gain</value></param>
+    <param><key>value</key><value>0</value></param>
+    <param><key>comment</key><value>RF gain (dB)</value></param>
+  </block>
+  <block>
+    <key>variable</key>
+    <param><key>id</key><value>if_gain</value></param>
+    <param><key>value</key><value>32</value></param>
+    <param><key>comment</key><value>IF gain (dB)</value></param>
+  </block>
+  <block>
+    <key>variable</key>
+    <param><key>id</key><value>bb_gain</value></param>
+    <param><key>value</key><value>32</value></param>
+    <param><key>comment</key><value>Baseband gain (dB)</value></param>
+  </block>
+  <!-- XMLRPC Server -->
+  <block>
+    <key>xmlrpc_server</key>
+    <param><key>id</key><value>xmlrpc_server_0</value></param>
+    <param><key>addr</key><value>0.0.0.0</value></param>
+    <param><key>port</key><value>8080</value></param>
+  </block>
+  <!-- osmocom Source (HackRF) -->
+  <block>
+    <key>osmosdr_source</key>
+    <param><key>id</key><value>osmosdr_source_0</value></param>
+    <param><key>type</key><value>fc32</value></param>
+    <param><key>args</key><value>hackrf=0</value></param>
+    <param><key>sample_rate</key><value>samp_rate</value></param>
+    <param><key>freq</key><value>freq</value></param>
+    <param><key>gain</key><value>gain</value></param>
+    <param><key>if_gain</key><value>if_gain</value></param>
+    <param><key>bb_gain</key><value>bb_gain</value></param>
+  </block>
+  <!-- ZMQ PUB Sink -->
+  <block>
+    <key>zeromq_pub_sink</key>
+    <param><key>id</key><value>zmq_pub_sink_0</value></param>
+    <param><key>type</key><value>complex</value></param>
+    <param><key>address</key><value>tcp://127.0.0.1:5555</value></param>
+    <param><key>timeout</key><value>100</value></param>
+  </block>
+  <!-- Connection -->
+  <connection>
+    <source_block_id>osmosdr_source_0</source_block_id>
+    <sink_block_id>zmq_pub_sink_0</sink_block_id>
+    <source_key>0</source_key>
+    <sink_key>0</sink_key>
+  </connection>
+</flow_graph>

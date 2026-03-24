@@ -1,0 +1,23 @@
+# GNU Radio MCP Server — Default Runtime Configuration
+# Override any value with GNURADIO_* environment variables.
+
+[network]
+gr_host = "127.0.0.1"
+gr_xmlrpc_port = 8080
+gr_zmq_port = 5555
+gr_xmlrpc_timeout = 5
+gr_zmq_timeout_ms = 3000
+
+[hardware]
+hardware = "hackrf"
+freq_min_hz = 1e6
+freq_max_hz = 6e9
+gain_min_db = 0.0
+gain_max_db = 62.0
+samp_rate_min = 1e5
+samp_rate_max = 20e6
+default_samp_rate = 2e6
+
+[transport]
+transport = "stdio"
+http_port = 8000

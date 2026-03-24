@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<evaluation>
+  <!-- All questions are read-only and require 2+ tool calls.
+       Answers are stable given simulation_mcp.grc running at 100 MHz center, 2 Msps,
+       with tones at +10 kHz and +50 kHz offset from center. -->
+
+  <qa_pair>
+    <question>
+      Using only the MCP server tools, find the two strongest signal peaks
+      in the current spectrum snapshot. What is the frequency difference
+      between them in kHz? (Assume simulation_mcp.grc is running at 100 MHz
+      center, 2 Msps, with tones at +10 kHz and +50 kHz offset.)
+    </question>
+    <answer>40</answer>
+  </qa_pair>
+
+  <qa_pair>
+    <question>
+      First check whether the GNU Radio flowgraph is reachable using a ping,
+      then retrieve the current center frequency. What frequency in MHz is
+      the flowgraph tuned to?
+    </question>
+    <answer>100</answer>
+  </qa_pair>
+
+  <qa_pair>
+    <question>
+      Use the list variables tool to enumerate all available variables, then
+      read the value of the 'samp_rate' variable. What is the sample rate
+      in Msps?
+    </question>
+    <answer>2</answer>
+  </qa_pair>
+
+  <qa_pair>
+    <question>
+      Capture 4096 IQ samples and also get a spectrum snapshot. Is the peak
+      power from the capture summary consistent with the strongest peak in
+      the spectrum snapshot (within 10 dB)? Answer yes or no.
+    </question>
+    <answer>yes</answer>
+  </qa_pair>
+
+  <qa_pair>
+    <question>
+      Get the flowgraph status and then list all variables. How many
+      variables have both a getter and a setter available?
+    </question>
+    <answer>3</answer>
+  </qa_pair>
+
+  <qa_pair>
+    <question>
+      Perform a ping and then get a spectrum snapshot. Is the noise floor
+      below -60 dBm? Answer yes or no.
+    </question>
+    <answer>yes</answer>
+  </qa_pair>
+
+  <qa_pair>
+    <question>
+      Read the current gain value using get_variable, then read the current
+      frequency using get_variable. What is the sum of gain (in dB) and
+      frequency (in MHz)?
+    </question>
+    <answer>130</answer>
+  </qa_pair>
+
+  <qa_pair>
+    <question>
+      Get a spectrum snapshot with fft_size=2048 and top_n=3. How many
+      peaks are detected? (With the simulation flowgraph's two tones,
+      expect at least 2.)
+    </question>
+    <answer>2</answer>
+  </qa_pair>
+
+  <qa_pair>
+    <question>
+      First check the flowgraph status, then capture 8192 samples. What is
+      the RMS amplitude of the captured signal (rounded to 3 decimal places)?
+      The expected value with 0.5 and 0.3 amplitude tones is approximately
+      0.583 (sqrt(0.5^2 + 0.3^2) = sqrt(0.34)).
+    </question>
+    <answer>0.583</answer>
+  </qa_pair>
+
+  <qa_pair>
+    <question>
+      Use the ping tool to check connectivity, then get the flowgraph
+      status. Is the flowgraph currently running? Answer true or false.
+    </question>
+    <answer>true</answer>
+  </qa_pair>
+</evaluation>

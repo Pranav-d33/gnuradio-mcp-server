@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gnuradio-mcp-server"
+version = "0.1.1"
+authors = [
+    { name = "Pranav Dhiran", email = "dhiranpranav72@gmail.com" }
+]
+description = "MCP server for controlling and querying GNU Radio SDR flowgraphs"
+requires-python = ">=3.10"
+readme = "README.md"
+license = {text = "MIT"}
+dependencies = [
+    "mcp>=1.0",
+    "pyzmq>=25.0",
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "tenacity>=8.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-asyncio", "pytest-mock"]
+
+[project.scripts]
+gnuradio-mcp = "gnuradio_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["gnuradio_mcp"]
