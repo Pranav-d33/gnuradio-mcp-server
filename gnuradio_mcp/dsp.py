@@ -173,20 +173,3 @@ def db_to_mw(dbm: float) -> float:
     Example: 0 dBm → 1.0 mW, -30 dBm → 0.001 mW
     """
     return 10.0 ** (dbm / 10.0)
-
-
-def hz_to_readable(hz: float) -> str:
-    """Convert a frequency in Hz to a human-readable string.
-
-    Examples:
-        433920000  → '433.920 MHz'
-        1575420000 → '1575.420 MHz'
-    """
-    abs_hz = abs(hz)
-    if abs_hz >= 1e9:
-        return f"{hz / 1e9:.3f} GHz"
-    if abs_hz >= 1e6:
-        return f"{hz / 1e6:.3f} MHz"
-    if abs_hz >= 1e3:
-        return f"{hz / 1e3:.3f} kHz"
-    return f"{hz:.3f} Hz"
