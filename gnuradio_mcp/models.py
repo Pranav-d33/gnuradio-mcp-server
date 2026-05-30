@@ -5,7 +5,7 @@ Every model uses ``extra='forbid'`` and every Field has ``description=``.
 
 from enum import Enum
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 # ---------------------------------------------------------------------------
@@ -100,6 +100,12 @@ class GetVariableInput(BaseModel):
     )
 
 
+def _check_pow2(v: int) -> int:
+    if v & (v - 1) != 0:
+        raise ValueError(f"{v} is not a power of 2")
+    return v
+
+
 class CaptureInput(BaseModel):
     """Input for gnuradio_capture_samples."""
 
@@ -114,6 +120,8 @@ class CaptureInput(BaseModel):
             "Default 4096. Max 1M (warns about large context size above 65536)."
         ),
     )
+
+    _check_nsamples = field_validator("n_samples")(_check_pow2)
 
 
 class SpectrumInput(BaseModel):
@@ -143,6 +151,9 @@ class SpectrumInput(BaseModel):
         ResponseFormat.MARKDOWN,
         description="Output format: 'markdown' (default) or 'json'.",
     )
+
+    _check_fft = field_validator("fft_size")(_check_pow2)
+    _check_nsamples = field_validator("n_samples")(_check_pow2)
 
 
 class SweepInput(BaseModel):

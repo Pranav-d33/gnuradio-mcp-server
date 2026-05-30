@@ -8,8 +8,8 @@ from gnuradio_mcp.dsp import (
     db_to_mw,
     estimate_noise_floor,
     find_peaks,
-    hz_to_readable,
 )
+from gnuradio_mcp.utils import hz_to_readable
 
 
 class TestComputePsd:
