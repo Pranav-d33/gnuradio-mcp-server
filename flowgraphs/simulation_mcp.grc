@@ -36,6 +36,7 @@
     <param><key>id</key><value>xmlrpc_server_0</value></param>
     <param><key>addr</key><value>127.0.0.1</value></param>
     <param><key>port</key><value>8080</value></param>
+    <param><key>comment</key><value></value></param>
   </block>
   <!-- Signal Source 1: 10 kHz tone -->
   <block>

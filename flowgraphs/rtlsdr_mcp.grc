@@ -42,6 +42,7 @@
     <param><key>id</key><value>xmlrpc_server_0</value></param>
     <param><key>addr</key><value>0.0.0.0</value></param>
     <param><key>port</key><value>8080</value></param>
+    <param><key>comment</key><value></value></param>
   </block>
   <!-- osmocom Source (RTL-SDR) -->
   <block>
