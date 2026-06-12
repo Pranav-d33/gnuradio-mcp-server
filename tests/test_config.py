@@ -60,3 +60,45 @@ class TestSettings:
         s = Settings(samp_rate_min=2e5, samp_rate_max=3.2e6)
         assert s.samp_rate_min == 2e5
         assert s.samp_rate_max == 3.2e6
+
+
+class TestTomlConfig:
+    """Test _load_toml_data helper and TomlConfigSource integration."""
+
+    def test_load_success(self, tmp_path):
+        from gnuradio_mcp.config import _load_toml_data
+
+        toml_file = tmp_path / "config.toml"
+        toml_file.write_text("""[network]\ngr_host = "10.0.0.1"\ngr_xmlrpc_port = 9090\n""")
+        data = _load_toml_data(str(toml_file))
+        assert data["gr_host"] == "10.0.0.1"
+        assert data["gr_xmlrpc_port"] == 9090
+
+    def test_load_file_not_found(self):
+        from gnuradio_mcp.config import _load_toml_data
+
+        data = _load_toml_data("/nonexistent/path/config.toml")
+        assert data == {}
+
+    def test_load_bad_toml(self, tmp_path):
+        from gnuradio_mcp.config import _load_toml_data
+
+        bad = tmp_path / "bad.toml"
+        bad.write_text("not toml {{{")
+        data = _load_toml_data(str(bad))
+        assert data == {}
+
+    def test_section_flattening(self, tmp_path):
+        from gnuradio_mcp.config import _load_toml_data
+
+        toml_file = tmp_path / "config.toml"
+        toml_file.write_text("""[network]\nhost = "10.0.0.1"\n[hardware]\ntype = "rtlsdr"\n""")
+        data = _load_toml_data(str(toml_file))
+        assert data["host"] == "10.0.0.1"
+        assert data["type"] == "rtlsdr"
+
+    def test_toml_source_empty_when_no_file(self):
+        from gnuradio_mcp.config import _load_toml_data
+
+        data = _load_toml_data("/nonexistent_file_xyz.toml")
+        assert data == {}

@@ -12,9 +12,13 @@ import pytest
 
 from gnuradio_mcp.models import (
     CaptureInput,
+    GetVariableInput,
     SetFrequencyInput,
+    SetGainInput,
+    SetSampleRateInput,
     SetVariableInput,
     SpectrumInput,
+    SweepInput,
 )
 from gnuradio_mcp.xmlrpc_client import _clear_methods_cache
 

@@ -14,8 +14,10 @@ from pydantic_settings import (
 )
 
 
-def _load_toml_data(path: str = "config.toml") -> dict[str, Any]:
+def _load_toml_data(path: str | None = "config.toml") -> dict[str, Any]:
     """Load TOML config, flattened to top-level keys."""
+    if path is None:
+        return {}
     try:
         import tomllib
     except ImportError:
